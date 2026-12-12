@@ -1,21 +1,13 @@
 [gd_scene format=3 uid="uid://bstp8mbah2pas"]
 
-[ext_resource type="Script" uid="uid://hefipcgxklio" path="res://Scripts/grid.gd" id="1_8rhti"]
-[ext_resource type="Script" uid="uid://ydcmmxdxa2eb" path="res://Scripts/BaseGrid.gd" id="1_ohhpf"]
-[ext_resource type="Script" uid="uid://dew5ee2nbipc0" path="res://Scripts/GridRender.gd" id="2_ohhpf"]
-[ext_resource type="Script" uid="uid://cth6m2bwvq51u" path="res://Scripts/GridLines.gd" id="3_21bcp"]
+[ext_resource type="Script" uid="uid://ydcmmxdxa2eb" path="res://Scripts/map.gd" id="1_ohhpf"]
+[ext_resource type="Script" uid="uid://bydj3fi6kiqjj" path="res://gridImteraction.gd" id="2_3vi8l"]
 
-[node name="BaseGrid" type="Node2D" unique_id=326847784]
+[node name="map" type="Node2D" unique_id=326847784]
 script = ExtResource("1_ohhpf")
 
-[node name="Grid" type="Node" parent="." unique_id=1252851751]
-script = ExtResource("1_8rhti")
-
-[node name="Render" type="Node2D" parent="." unique_id=739564983]
-script = ExtResource("2_ohhpf")
-
-[node name="GridLines" type="Node2D" parent="." unique_id=759779397]
-script = ExtResource("3_21bcp")
+[node name="grid" type="Node2D" parent="." unique_id=59605067]
+script = ExtResource("2_3vi8l")
 
 [node name="Panel" type="Control" parent="." unique_id=1110651368]
 layout_mode = 3
