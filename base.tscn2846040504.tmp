@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bstp8mbah2pas"]
+
+[ext_resource type="Script" uid="uid://ydcmmxdxa2eb" path="res://Scripts/map.gd" id="1_ohhpf"]
+[ext_resource type="Script" uid="uid://bydj3fi6kiqjj" path="res://gridImteraction.gd" id="2_3vi8l"]
+[ext_resource type="Script" uid="uid://c3o0fbb0545fx" path="res://camera_2d.gd" id="3_8rhti"]
+
+[node name="map" type="Node2D" unique_id=326847784]
+script = ExtResource("1_ohhpf")
+
+[node name="grid" type="Node2D" parent="." unique_id=59605067]
+script = ExtResource("2_3vi8l")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1236348462]
+script = ExtResource("3_8rhti")
