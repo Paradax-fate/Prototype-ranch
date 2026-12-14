@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ydcmmxdxa2eb" path="res://Scripts/map.gd" id="1_ohhpf"]
 [ext_resource type="Script" uid="uid://bydj3fi6kiqjj" path="res://gridImteraction.gd" id="2_3vi8l"]
+[ext_resource type="Script" uid="uid://c3o0fbb0545fx" path="res://camera_2d.gd" id="3_8rhti"]
 
 [node name="map" type="Node2D" unique_id=326847784]
 script = ExtResource("1_ohhpf")
@@ -9,24 +10,5 @@ script = ExtResource("1_ohhpf")
 [node name="grid" type="Node2D" parent="." unique_id=59605067]
 script = ExtResource("2_3vi8l")
 
-[node name="Panel" type="Control" parent="." unique_id=1110651368]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Colocar habitacion" type="Label" parent="Panel" unique_id=1600884105]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-
-[node name="GridContainer" type="GridContainer" parent="Panel" unique_id=1863603825]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Label" type="Label" parent="Panel/GridContainer" unique_id=766873788]
-layout_mode = 2
-
-[node name="Label2" type="Label" parent="Panel/GridContainer" unique_id=498007982]
-layout_mode = 2
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1236348462]
+script = ExtResource("3_8rhti")
