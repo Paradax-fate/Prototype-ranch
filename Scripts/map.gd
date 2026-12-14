@@ -1,52 +1,51 @@
 extends Node2D
+class_name Map
 
+@export var grid_size : Vector2i = Vector2i(10,10)
+@export var cell_scene : PackedScene
 
-@export var columns: int = 10
-@export var rows: int = 10
-@export var cell_size: int = 64
+@export var cell_size : Vector2i = Vector2i(16, 16)
+@export var tile_size : Vector2i = Vector2i(64, 64) 
+
+const HEIGHT_MODIFIER := Vector2(-1,0.5) 
+const WIDTH_MODIFIER := Vector2(1,0.5)
 
 var grid: Array = []
 
 func _ready():
 	create_grid()
-	queue_redraw()
-
+	instance_cells()
 
 func create_grid():
 	grid.clear()
 
-	for y in range(rows):
+	for y in grid_size.y:
 		var row = []
-
-		for x in range(columns):
+		for x in grid_size.x:
 			row.append(false)
 		grid.append(row)
 
-
-func _draw():
-
-	for y in range(rows):
-		for x in range(columns):
-
-			var position = Vector2(
-				x * cell_size,
-				y * cell_size
-			)
-
-			var rect = Rect2(
-				position,
-				Vector2(cell_size, cell_size)
-			)
-
-			draw_rect(
-				rect,
-				Color(1.0, 1.0, 1.0, 0.965),
-				true
-			)
-
-			draw_rect(
-				rect,
-				Color(0.831, 0.687, 0.078, 0.8),
-				false,
-				1.0
-			)
+func instance_cells():
+	
+	for y in grid_size.y:
+		for x in grid_size.x:
+			var cell: Node2D = cell_scene.instantiate()
+			cell.position = calculate_position(x,y)
+			add_child(cell)
+			
+	
+func calculate_position(x : int, y : int):
+	var width : int = cell_size.x * tile_size.x
+	var height : int = cell_size.y * tile_size.y
+	@warning_ignore("integer_division")
+	var cell_px := Vector2(width/2, height/2)
+	var pos_x := x * cell_px * WIDTH_MODIFIER
+	var pos_y := y * cell_px * HEIGHT_MODIFIER
+	return pos_x + pos_y
+	
+func calculate_coords(world_pos: Vector2) -> Vector2i:
+	var half := Vector2(cell_size * tile_size) / 2.0
+	var top := Vector2(tile_size.x / 2.0, 0)
+	var grid_to_world := Transform2D(half * WIDTH_MODIFIER, half * HEIGHT_MODIFIER, top)
+	return Vector2i((grid_to_world.affine_inverse() * world_pos).floor())
+	

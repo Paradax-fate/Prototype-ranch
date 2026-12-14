@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvlq557kvtltq"
-path="res://.godot/imported/Cuadrado rojo .jpg-584bc4ffc22376f1bfa378af04337949.ctex"
+uid="uid://c3pnp6ql07hxa"
+path="res://.godot/imported/blocks.png-acd9a6e47ecd1788c1a1a3ce97023783.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprite/Reference/Cuadrado rojo .jpg"
-dest_files=["res://.godot/imported/Cuadrado rojo .jpg-584bc4ffc22376f1bfa378af04337949.ctex"]
+source_file="res://Sprites/Placeholders/Isometric tiles/blocks.png"
+dest_files=["res://.godot/imported/blocks.png-acd9a6e47ecd1788c1a1a3ce97023783.ctex"]
 
 [params]
 
