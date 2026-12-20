@@ -11,7 +11,7 @@ func _process(_delta):
 	var mouse_position = to_local(get_global_mouse_position())
 	
 	var cell_coords = map.calculate_coords(mouse_position)
-	print("Cell coords: ", cell_coords)
+	#print("Cell coords: ", cell_coords)
 
 	var cell_x = int(floor(mouse_position.x / map.cell_size.x))
 	var cell_y = int(floor(mouse_position.y / map.cell_size.y))

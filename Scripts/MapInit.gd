@@ -2,7 +2,6 @@ extends Node2D
 class_name Map
 
 @export var grid_size : Vector2i = Vector2i(10,10)
-@export var cell_scene : PackedScene
 
 @export var cell_size : Vector2i = Vector2i(16, 16)
 @export var tile_size : Vector2i = Vector2i(64, 64) 
@@ -10,7 +9,10 @@ class_name Map
 const HEIGHT_MODIFIER := Vector2(-1,0.5) 
 const WIDTH_MODIFIER := Vector2(1,0.5)
 
-var grid: Array = []
+const DEFAULT_SIZE := Vector2i(1,1)
+
+var grid: Dictionary[Vector2i,CellData]
+@onready var tileMapGrid : TileMapLayer = $Grid
 
 func _ready():
 	create_grid()
@@ -18,21 +20,16 @@ func _ready():
 
 func create_grid():
 	grid.clear()
-
 	for y in grid_size.y:
-		var row = []
 		for x in grid_size.x:
-			row.append(false)
-		grid.append(row)
+			grid[Vector2i(x,y)] = CellData.new(Vector2i(x,y),DEFAULT_SIZE, false)
 
 func instance_cells():
-	
+	var roomPattern : TileMapPattern = tileMapGrid.tile_set.get_pattern(Enums.rooms.EMPTY)
+	print("Pattern size ", roomPattern.get_size())
 	for y in grid_size.y:
 		for x in grid_size.x:
-			var cell: Node2D = cell_scene.instantiate()
-			cell.position = calculate_position(x,y)
-			add_child(cell)
-			
+			tileMapGrid.set_pattern(Vector2i(x,y)*cell_size,roomPattern)
 	
 func calculate_position(x : int, y : int):
 	var width : int = cell_size.x * tile_size.x

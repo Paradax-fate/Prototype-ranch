@@ -1,13 +1,17 @@
 [gd_scene format=3 uid="uid://bstp8mbah2pas"]
 
-[ext_resource type="Script" uid="uid://ydcmmxdxa2eb" path="res://Scripts/map.gd" id="1_bv43p"]
-[ext_resource type="PackedScene" uid="uid://bmursc487yuqu" path="res://Scenes/Base/BaseGrid.tscn" id="2_bp3rf"]
-[ext_resource type="Script" uid="uid://bydj3fi6kiqjj" path="res://Scripts/gridInteraction.gd" id="3_ejwct"]
+[ext_resource type="Script" uid="uid://ydcmmxdxa2eb" path="res://Scripts/MapInit.gd" id="1_bv43p"]
+[ext_resource type="TileSet" uid="uid://nab758738ffn" path="res://Sprites/Placeholders/Isometric tiles/blocks.tres" id="3_bp3rf"]
+[ext_resource type="Script" uid="uid://bydj3fi6kiqjj" path="res://Scripts/GridInteraction.gd" id="3_ejwct"]
 [ext_resource type="Script" uid="uid://c3o0fbb0545fx" path="res://Scripts/camera_2d.gd" id="4_pjnjw"]
 
 [node name="Map" type="Node2D" unique_id=326847784]
 script = ExtResource("1_bv43p")
-cell_scene = ExtResource("2_bp3rf")
+
+[node name="Grid" type="TileMapLayer" parent="." unique_id=1402655574]
+y_sort_enabled = true
+position = Vector2(0, 1)
+tile_set = ExtResource("3_bp3rf")
 
 [node name="MouseControls" type="Node2D" parent="." unique_id=59605067]
 script = ExtResource("3_ejwct")
