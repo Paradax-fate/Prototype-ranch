@@ -21,3 +21,10 @@ enum Dominacy{
 	DOMINANT, 
 	RECESIVE
 }
+
+enum rooms{
+	EMPTY,
+	RANCH,
+	LIQUID_TANK,
+	DATA_CENTER
+}
