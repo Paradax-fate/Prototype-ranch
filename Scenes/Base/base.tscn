@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ydcmmxdxa2eb" path="res://Scripts/MapInit.gd" id="1_bv43p"]
 [ext_resource type="TileSet" uid="uid://nab758738ffn" path="res://Sprites/Placeholders/Isometric tiles/blocks.tres" id="3_bp3rf"]
-[ext_resource type="Script" uid="uid://bydj3fi6kiqjj" path="res://Scripts/GridInteraction.gd" id="3_ejwct"]
+[ext_resource type="Script" path="res://Scripts/GridInteraction.gd" id="3_ejwct"]
 [ext_resource type="Script" uid="uid://c3o0fbb0545fx" path="res://Scripts/camera_2d.gd" id="4_pjnjw"]
 
 [node name="Map" type="Node2D" unique_id=326847784]
