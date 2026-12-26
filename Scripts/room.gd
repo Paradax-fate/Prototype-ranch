@@ -1,5 +1,9 @@
 class_name room
 
-var width = 1
-var height = 1
-var type = "basic"
+var room_data = {
+	1: {
+		"width": 1,
+		"height": 1,
+		"type": Enums.rooms.RANCH
+	}	
+}
