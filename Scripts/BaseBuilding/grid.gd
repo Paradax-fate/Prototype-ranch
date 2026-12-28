@@ -1,3 +1,6 @@
+# This script defines the Grid class, which manages a grid of cells for base building. It
+#initializes the grid, handles room loading, checks for overlaps, and emits signals when cells or
+#the grid change.
 extends Node
 class_name Grid
 
@@ -87,7 +90,7 @@ func set_cells(value: CellData):
 
 			grid[coords] = value
 
-	if value.type != Enums.rooms.EMPTY:
+	if value.type != Enums.Rooms.EMPTY:
 		room_list.append(value)
 	else:
 		room_list.erase(value)

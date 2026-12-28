@@ -1,3 +1,6 @@
+# This script manages the creation and tracking of rooms within a grid-based building system. It
+#allows for room creation, checks for room overlaps, and retrieves room information based on
+#instance IDs.
 extends Node
 class_name RoomManager
 
@@ -6,7 +9,7 @@ var next_instance_id: int = 1
 @onready var grid: Grid = get_parent()
 
 
-func create_room(room_type: Enums.rooms, origin: Vector2i) -> int:
+func create_room(room_type: Enums.Rooms, origin: Vector2i) -> int:
 	if not has_room_type(room_type):
 		push_error("This room type does not exist in the catalog")
 		return -1
@@ -27,7 +30,7 @@ func create_room(room_type: Enums.rooms, origin: Vector2i) -> int:
 	return instance_id
 
 
-func has_room_type(room_type: Enums.rooms) -> bool:
+func has_room_type(room_type: Enums.Rooms) -> bool:
 	for room in room_catalog:
 		if room.type == room_type:
 			return true
@@ -47,9 +50,9 @@ func get_room(instance_id: int) -> bool:
 	) != null
 
 
-func get_room_type(instance_id: int) -> Enums.rooms:
+func get_room_type(instance_id: int) -> Enums.Rooms:
 	var cell = grid.room_list.find_custom(
 		func(room_cell):
 			return room_cell.room_id == instance_id,
 	)
-	return cell.type if cell else Enums.rooms.EMPTY
+	return cell.type if cell else Enums.Rooms.EMPTY
