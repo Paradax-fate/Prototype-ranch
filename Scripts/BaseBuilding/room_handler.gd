@@ -2,7 +2,7 @@
 #allows for room creation, checks for room overlaps, and retrieves room information based on
 #instance IDs.
 extends Node
-class_name RoomManager
+class_name RoomHandler
 
 @export var room_catalog: Array[Room]
 var next_instance_id: int = 1
