@@ -1,7 +1,7 @@
 #temporary script for testing purposes, will be replaced with a more complex one later
 extends Node2D
 @onready var grid: Grid = get_parent()
-@onready var room_manager: RoomManager = get_parent().get_node("RoomManager")
+@onready var room_manager: RoomHandler = get_parent().get_node("RoomHandler")
 
 @export var tile_type: Enums.Rooms = Enums.Rooms.RANCH
 var hovered_cell: Vector2i = Vector2i(-1, -1)

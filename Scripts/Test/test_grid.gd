@@ -6,7 +6,7 @@ func _ready() -> void:
 	var grid = Grid.new()
 	add_child(grid)
 
-	var manager = RoomManager.new()
+	var manager = RoomHandler.new()
 	grid.add_child(manager)
 	var room_id = manager.create_room(Enums.Rooms.RANCH, Vector2i(3, 3))
 
