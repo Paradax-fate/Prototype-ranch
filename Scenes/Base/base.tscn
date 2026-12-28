@@ -1,20 +1,33 @@
 [gd_scene format=3 uid="uid://bstp8mbah2pas"]
 
-[ext_resource type="Script" uid="uid://ydcmmxdxa2eb" path="res://Scripts/BaseBuilding/map_init.gd" id="1_bv43p"]
+[ext_resource type="Script" uid="uid://hefipcgxklio" path="res://Scripts/BaseBuilding/grid.gd" id="1_ejwct"]
 [ext_resource type="TileSet" uid="uid://nab758738ffn" path="res://Sprites/Placeholders/Isometric tiles/blocks.tres" id="3_bp3rf"]
 [ext_resource type="Script" uid="uid://c5vs0qvsae1xb" path="res://Scripts/Controls/grid_interaction.gd" id="3_ejwct"]
+[ext_resource type="Script" uid="uid://6td81dkc1smp" path="res://Scripts/BaseBuilding/grid_handler.gd" id="3_pjnjw"]
 [ext_resource type="Script" uid="uid://c3o0fbb0545fx" path="res://Scripts/Controls/camera_2d.gd" id="4_pjnjw"]
+[ext_resource type="Script" uid="uid://84xhvtcow4q6" path="res://Scripts/BaseBuilding/room_manager.gd" id="5_c8fu4"]
+[ext_resource type="Script" uid="uid://cth6m2bwvq51u" path="res://Scripts/BaseBuilding/room.gd" id="6_4acev"]
+[ext_resource type="Resource" uid="uid://cugkhre873wlw" path="res://Data/Rooms/empty.tres" id="7_jyyso"]
+[ext_resource type="Resource" uid="uid://cgmbpx0oinnar" path="res://Data/Rooms/Ranch.tres" id="8_lg3xk"]
+[ext_resource type="Resource" uid="uid://bluc4hkvm3csd" path="res://Data/Rooms/liquid_tank.tres" id="9_lg3xk"]
+[ext_resource type="Resource" uid="uid://bd1sb0y0lyro1" path="res://Data/Rooms/data_center.tres" id="10_ocvr6"]
 
 [node name="Map" type="Node2D" unique_id=326847784]
-script = ExtResource("1_bv43p")
+script = ExtResource("1_ejwct")
 
 [node name="Grid" type="TileMapLayer" parent="." unique_id=1402655574]
 y_sort_enabled = true
 position = Vector2(0, 1)
 tile_set = ExtResource("3_bp3rf")
+script = ExtResource("3_pjnjw")
 
-[node name="MouseControls" type="Node2D" parent="." unique_id=59605067]
+[node name="MouseControls" type="Node2D" parent="." unique_id=86795254]
 script = ExtResource("3_ejwct")
+tile_type = 3
+
+[node name="RoomManager" type="Node" parent="." unique_id=55310644]
+script = ExtResource("5_c8fu4")
+room_catalog = Array[ExtResource("6_4acev")]([ExtResource("7_jyyso"), ExtResource("8_lg3xk"), ExtResource("9_lg3xk"), ExtResource("10_ocvr6")])
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1236348462]
 script = ExtResource("4_pjnjw")

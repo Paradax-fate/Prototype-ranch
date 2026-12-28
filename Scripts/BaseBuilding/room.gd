@@ -1,9 +1,7 @@
-class_name room
+extends Resource
+class_name Room
 
-var room_data = {
-	1: {
-		"width": 1,
-		"height": 1,
-		"type": Enums.rooms.RANCH
-	}	
-}
+@export var size: Vector2i
+
+#The rooms enum can be alredy be used as type id
+@export var type: Enums.rooms
