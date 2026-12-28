@@ -1,34 +1,19 @@
-
+#Test script for the grid and room manager.
 extends Node
 
-func _ready() -> void:
 
-   
+func _ready() -> void:
 	var grid = Grid.new()
 	add_child(grid)
 
-	
 	var manager = RoomManager.new()
-
-	
-	var room_id = manager.create_room(
-		1,
-		Vector2i(3, 3),
-		grid
-	)
+	grid.add_child(manager)
+	var room_id = manager.create_room(Enums.Rooms.RANCH, Vector2i(3, 3))
 
 	print("Habitacion creada: ", room_id)
 
-   
-	var cell: CellData = grid.get_cell(3, 3)
+	var cell: CellData = grid.get_cell(Vector2i(3, 3))
 
-	print("--------------------")
-	print("Coordenadas: ", cell.coords)
-	print("Ocupada: ", cell.occupied)
-	print("Tipo: ", cell.type)
-	print("Room ID: ", cell.room_id)
-
-	
-	print("====================")
-	print("Informacion de la habitacion:")
-	print(manager.get_room(room_id))
+	assert(cell.coords == Vector2i(3, 3), "wrong cell coords")
+	assert(cell.occupied == true, "wrong cell occupied status")
+	assert(cell.type == Enums.Rooms.RANCH, "wrong cell type")

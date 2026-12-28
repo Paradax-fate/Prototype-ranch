@@ -1,3 +1,4 @@
+# This script defines the Enums class, which contains various enumerations used in the game.
 extends Node
 class_name Enums
 
@@ -9,23 +10,23 @@ enum Type {
 	STABILITY,
 	LIFESPAN,
 	HEALTH,
-	ENERGY
+	ENERGY,
 }
 
-enum Gender{
+enum Gender {
 	NONE,
 	FEMALE,
-	MALE
+	MALE,
 }
 
-enum Dominacy{
-	DOMINANT, 
-	RECESIVE
+enum Dominacy {
+	DOMINANT,
+	RECESIVE,
 }
 
-enum rooms{
+enum Rooms {
 	EMPTY,
 	RANCH,
 	LIQUID_TANK,
-	DATA_CENTER
+	DATA_CENTER,
 }

@@ -1,3 +1,5 @@
+#This script manages the grid layer for base building, updating tile patterns based on cell
+#changes and grid updates.
 extends TileMapLayer
 
 @onready var grid: Grid = get_parent()
