@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Room" format=3 uid="uid://cgmbpx0oinnar"]
+
+[ext_resource type="Script" uid="uid://cth6m2bwvq51u" path="res://Scripts/BaseBuilding/room.gd" id="1_x6r3i"]
+
+[resource]
+script = ExtResource("1_x6r3i")
+size = Vector2i(1, 1)
+type = 1
+metadata/_custom_type_script = "uid://cth6m2bwvq51u"

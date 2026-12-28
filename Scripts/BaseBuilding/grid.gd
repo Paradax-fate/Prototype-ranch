@@ -1,15 +1,22 @@
-
 extends Node
 class_name Grid
 
 const GRID_SIZE := Vector2i(10, 10)
 
-var grid: Dictionary = {}
 
-signal cell_changed(coords: Vector2i, data)
+#Data holders
+@export var grid: Dictionary[Vector2i, CellData]
+@export var room_list: Array[CellData] = []
+
+@export var empty_room: Room
+
+signal cell_changed(coords: Vector2i, data: CellData)
+signal grid_changed(grid: Dictionary[Vector2i, CellData])
+
 
 func _ready() -> void:
 	_init_grid()
+
 
 func _init_grid() -> void:
 	grid.clear()
@@ -17,37 +24,76 @@ func _init_grid() -> void:
 	for y in range(GRID_SIZE.y):
 		for x in range(GRID_SIZE.x):
 			var coords = Vector2i(x, y)
-			var cell = CellData.new(
-				coords,
-				Vector2i(1, 1),
-				false
-			)
+			var cell = CellData.new(coords, Vector2i(1, 1), false)
 			grid[coords] = cell
+	grid_changed.emit(grid)
 
-func is_inside(x: int, y: int) -> bool:
-	return x >= 0 and y >= 0 and x < GRID_SIZE.x and y < GRID_SIZE.y
 
-func get_cell(x: int, y: int):
+func load_rooms(rooms: Array[CellData]) -> void:
 	if not _is_grid_inited():
 		_init_grid()
 
-	if not is_inside(x, y):
-		return null
-
-	var coords = Vector2i(x, y)
-	return grid.get(coords)
-
-func set_cell(x: int, y: int, value):
-	if not _is_grid_inited():
-		_init_grid()
-
-	if not is_inside(x, y):
+	if rooms.is_empty():
 		return
 
-	var coords = Vector2i(x, y)
-	grid[coords] = value
+	room_list.clear()
+	room_list = rooms
+	for room in room_list:
+		grid[room.coords] = room
 
-	emit_signal("cell_changed", coords, value)
+	grid_changed.emit(grid)
+
+
+func check_room_overlap(origin: Vector2i, size: Vector2i) -> bool:
+	for x in range(size.x):
+		for y in range(size.y):
+			var coords = origin + Vector2i(x, y)
+			if not is_inside(coords):
+				return true
+
+			var cell: CellData = grid.get(coords)
+			if cell.occupied:
+				return true
+
+	return false
+
+
+func is_inside(vector: Vector2i) -> bool:
+	var x = vector.x
+	var y = vector.y
+	return x >= 0 and y >= 0 and x < GRID_SIZE.x and y < GRID_SIZE.y
+
+
+func get_cell(coords: Vector2i) -> CellData:
+	if not _is_grid_inited():
+		_init_grid()
+
+	if not is_inside(coords):
+		return null
+
+	return grid.get(coords)
+
+
+func set_cells(value: CellData):
+	if not _is_grid_inited():
+		_init_grid()
+
+	if not is_inside(value.coords):
+		return
+
+	for x in range(value.size.x):
+		for y in range(value.size.y):
+			var coords = value.coords + Vector2i(x, y)
+
+			grid[coords] = value
+
+	if value.type != Enums.rooms.EMPTY:
+		room_list.append(value)
+	else:
+		room_list.erase(value)
+
+	cell_changed.emit(value.coords, value)
+
 
 func _is_grid_inited() -> bool:
 	return not grid.is_empty()
